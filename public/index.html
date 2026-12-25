@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Result Portal">
+  <title>Result Portal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="shell">
+    <!-- Search -->
+    <section id="searchView" class="search-view" aria-labelledby="portalTitle">
+      <article class="card">
+        <h1 id="portalTitle">📋 Result Portal</h1>
+        <p class="subhead">
+          <span>🔐 Enter your roll number</span>
+          <span class="badge">secure</span>
+        </p>
+
+        <form id="resultForm" novalidate>
+          <label class="field-label" for="roll">🎓 Roll number</label>
+          <div class="input-row">
+            <input
+              id="roll"
+              name="roll"
+              type="text"
+              placeholder="2025XXX"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              aria-describedby="error"
+            >
+            <button id="checkBtn" class="btn btn-primary" type="submit">
+              <span id="checkSpinner" class="spinner" aria-hidden="true" hidden></span>
+              <span id="checkLabel">🔍 Check</span>
+            </button>
+          </div>
+          <p id="error" class="error" role="alert" aria-live="assertive" hidden></p>
+        </form>
+
+        <section class="availability" aria-labelledby="availabilityTitle">
+          <div class="availability-head">
+            <div>
+              <h2 id="availabilityTitle" class="availability-title">Batches &amp; programs</h2>
+              <p class="availability-sub">Currently supported combinations</p>
+            </div>
+            <span id="availabilityCount" class="availability-count" aria-live="polite">Checking…</span>
+          </div>
+          <ul id="availabilityList" class="availability-list" aria-label="Currently supported batches and programs" aria-busy="true">
+            <li class="batch-row availability-placeholder" aria-hidden="true">
+              <span class="skeleton-year"></span>
+              <div class="program-list"><span class="skeleton-chip"></span><span class="skeleton-chip"></span></div>
+            </li>
+            <li class="batch-row availability-placeholder" aria-hidden="true">
+              <span class="skeleton-year"></span>
+              <div class="program-list"><span class="skeleton-chip"></span><span class="skeleton-chip wide"></span></div>
+            </li>
+            <li class="batch-row availability-placeholder" aria-hidden="true">
+              <span class="skeleton-year"></span>
+              <div class="program-list"><span class="skeleton-chip"></span></div>
+            </li>
+          </ul>
+          <p id="availabilityError" class="availability-error" role="status" hidden>
+            The supported list is unavailable right now. You can still check a roll number.
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <!-- Inline viewer -->
+    <section id="viewerView" class="viewer-view" aria-labelledby="viewerTitle" hidden>
+      <header class="viewer-bar">
+        <div class="viewer-brand">
+          <h1 id="viewerTitle">📋 Result Portal</h1>
+          <p id="viewerStatus" class="viewer-status" role="status" aria-live="polite">Preparing your transcript…</p>
+        </div>
+        <div class="viewer-actions">
+          <button id="newSearchBtn" class="btn btn-quiet" type="button">← New search</button>
+          <button id="printBtn" class="btn btn-primary print-btn" type="button" disabled>
+            <span aria-hidden="true">🖨️</span>
+            <span>Print</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="viewer-body">
+        <div id="viewerLoading" class="viewer-loading" role="status" aria-live="polite">
+          <div class="loading-sheet" aria-hidden="true">
+            <span class="skeleton skeleton-title"></span>
+            <span class="skeleton skeleton-subtitle"></span>
+            <span class="skeleton skeleton-rule"></span>
+            <span class="skeleton skeleton-line"></span>
+            <span class="skeleton skeleton-line short"></span>
+            <span class="skeleton skeleton-line"></span>
+            <span class="skeleton skeleton-line medium"></span>
+            <span class="skeleton skeleton-rule"></span>
+            <span class="skeleton skeleton-line"></span>
+            <span class="skeleton skeleton-line short"></span>
+            <span class="skeleton skeleton-line medium"></span>
+          </div>
+          <p class="loading-title">Preparing your transcript…</p>
+        </div>
+
+        <div id="viewerError" class="viewer-error" role="alert" hidden>
+          <div class="viewer-error-icon" aria-hidden="true">⚠️</div>
+          <h2>Couldn’t display your transcript</h2>
+          <p>Something went wrong while preparing the document. Please try again.</p>
+          <button id="errorBackBtn" class="btn btn-primary" type="button">← New search</button>
+        </div>
+
+        <div id="pages" class="pages" aria-label="Transcript document"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

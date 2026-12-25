@@ -1,0 +1,15 @@
+{
+  "name": "result-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server-backed result portal with a private transcript proxy, inline PDF viewer, and print support.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}
